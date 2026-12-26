@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM logSize-0 sole-instruction zero-step valid execution: soundness/completeness degenerate frontier, committed size 50764 (formal)",
+  "claim": "Over pinned leanVM (Security.LeanVmCompleteness, importing Security.LeanVmSoundness and Spec.Prover.Prove), for every leanISA instruction ins and every public input, there exist a program and an execution such that: the program has logSize 0 and every instruction slot holds ins; the execution has stepCount 0; it is a ValidExecution of the program on the input (the extractor obligation in knowledge soundness); the choice at rate exponent 1 is CompletenessChoice.Valid (in scope for the honest prover in completeness); its committedSize is exactly 50764; every opcode count is zero; and conversely every valid execution of that program has stepCount 0. The sole instruction is therefore never executed: at this degenerate frontier the top-level soundness and completeness statements impose no execution of the program's only instruction, for arbitrary instruction and arbitrary public input.",
+  "novelty": "Screening 2026-12-26: credited research submissions (1263 slugs at research head 06371a1ae4d91c24dc98ef3599f86536bb7d4253), open PR titles (487), closed PR titles (2500, earlier scan), bricks index (4334 bricks, 2026-12-21), and GitHub issue/PR search in verified-ethereum for logSize0, zero-step valid execution, CompletenessChoice, sole instruction, 50764 and the exact slug contain no logSize-0 sole-instruction zero-step result; slug paths on research return 404. Closest neighbours, all distinct: closed #5024 (ValidExecution halting-step fiber singleton in general, no logSize-0 existence, completeness scope or committed size), closed #2273 (completeness interface scope frontier, no sole-instruction zero-step execution), closed #728 (opcodeCountInRun counts jumps from the final state of a one-instruction program, the opposite counting behaviour, no valid-execution/completeness statement), closed #2902 (Registers.next iteration reaches final state in 2^logSize-1 steps), closed #4229/#3914 (committedSize floor formula), and open #3507 (bytecodeWords length in logSize). None states that an arbitrary sole instruction at logSize 0 has a zero-step valid execution in completeness scope with exact committed size 50764 and that every valid execution is zero-step.",
+  "limitations": "The degenerate logSize-0 frontier only: existence of the zero-step valid execution for arbitrary sole instruction and public input, completeness scope at rate exponent 1, exact committed size 50764, zero opcode counts, and the converse that every valid execution of that program is zero-step. It does not change the soundness or completeness bounds, does not exhibit an accepting proof, and does not address logSize at least 1.",
+  "research_direction": "leanVM security statements: degenerate logSize-0 frontier of ValidExecution and CompletenessChoice.Valid.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/5024",
+      "relationship": "Closed: ValidExecution exact halting step, step-count fiber singleton. General halting uniqueness; no logSize-0 existence for arbitrary instruction/input, no completeness scope, no committed size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2273",
+      "relationship": "Closed: completeness interface exact scope frontier. No sole-instruction zero-step valid execution at logSize 0."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/728",
+      "relationship": "Closed: opcodeCountInRun counts n jumps from the final state of a one-instruction program where run executes none. Counting behaviour only; this submission proves the zero-step valid execution, completeness scope, exact committed size and zero opcode counts of that execution."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/4229",
+      "relationship": "Closed: Execution.committedSize exact floor 4*2^k + 2^lb + 50755 and attainment frontier. This submission attains the floor at k=1, lb=0 (50764) for the logSize-0 zero-step execution and ties it to soundness/completeness scope."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3507",
+      "relationship": "Open: bytecodeWords length is 2^(logSize+4). Bytecode encoding length only, no execution semantics."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1263, research head 06371a1ae4d91c24dc98ef3599f86536bb7d4253), open PR titles (487), closed PR titles (2500), bricks (4334, 2026-12-21) and GitHub search for logSize0/zero-step valid execution/CompletenessChoice/sole instruction/50764/exact slug on 2026-12-26; slug paths on research branch return 404; pinned leanVM defines ValidExecution, CompletenessChoice.Valid and committedSize with no logSize-0 degenerate-frontier law.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM",
+        "title": "leanVM (pinned leanVM@1dc254984ed1)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines ValidExecution (Security/LeanVmSoundness.lean), CompletenessChoice.Valid (Security/LeanVmCompleteness.lean), Execution.committedSize (Spec/LeanVm.lean) and run/Registers (Spec/LeanIsa.lean) used in the root statement.",
+        "priority_evidence": "Pinned leanVM commit 1dc254984ed1 in the verified-ethereum bundle."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-logsize0-sole-instruction-zero-step-valid-execution.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-logsize0-sole-instruction-zero-step-valid-execution.json --lean. Selected theorem Contribution.result, imports [Security.LeanVmCompleteness]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the logSize-0 sole-instruction zero-step valid-execution frontier (existence for arbitrary instruction/input, completeness scope, exact committed size 50764, zero opcode counts, converse zero-step) over pinned leanVM (model Muse Spark 1.3, harness Muse). Upstream leanVM declarations attributed to leanVM contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
