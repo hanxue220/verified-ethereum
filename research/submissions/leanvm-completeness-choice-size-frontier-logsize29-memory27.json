@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM completeness-choice size frontier exact: logSize at most 29, memory log-size at most 27, endpoints attained (formal)",
+  "claim": "Over pinned leanVM (Security.LeanVmCompleteness), the honest prover's in-scope choices (LeanVM.CompletenessChoice.Valid: a valid execution whose committed size is at most 2^30, at a rate exponent in 1..4) have an exact size frontier. For every valid choice c, c.program.logSize <= 29, c.execution.logMemorySize <= 27, and 2^c.program.logSize + 4*2^c.execution.logMemorySize + 50755 <= c.execution.committedSize: every execution commits the bytecode's 2^logSize count words, four memory columns of 2^kappa words, and table columns of height at least one row (the KECCAK table at least 2^9 rows), a 50755-word table floor, so the 2^30 cap cuts the semantic log-size bounds (each up to 30) down to 29 and 27. Both endpoints are attained by one-step JUMP executions from the initial registers straight to the final registers, in completeness scope: a valid choice with logSize 29, memory log-size 1, stepCount 1 and committedSize exactly 536921675, and a valid choice with logSize 1, memory log-size 27, stepCount 1 and committedSize exactly 536921669. The completeness statement's scope is therefore exactly delimited by the committed-size cap at both size axes, with sharp endpoints.",
+  "novelty": "Screening 2026-12-26: credited research submissions (1271 slugs at research head 0f1ad4190ab7e78a7e7676e5f21b1c42a9bc4d88), open PR titles (478), bricks index (no completenesschoice/committedsize/logsize29/memory27 entries), and GitHub search in verified-ethereum for CompletenessChoice Valid size frontier, committedSize cap logSize 29, logMemorySize 27 completeness and the exact slug contain no completeness-choice size-frontier result; slug paths on research return 404. Closest neighbours, all distinct: closed #3914 (Execution.committedSize exact floor 4*2^kappa + 2^logSize + 50755 as a size formula, no completeness scope, no logSize/memory caps from the 2^30 bound, no endpoint executions), closed #2273 (completeness interface scope frontier, no size caps or endpoints), closed #1410 (announced-layout stack window, logMemory at most 28 for a layout to exist; a different consumer and a weaker bound than the completeness cap's 27), closed #4061 (buildLayout window exactness), and open #5704 (the opposite degenerate endpoint, logSize 0 zero-step; no upper size frontier). None states that CompletenessChoice.Valid forces logSize <= 29 and memory log-size <= 27 with the committed-size floor, nor attains both endpoints with one-jump valid executions at exact committed sizes 536921675 and 536921669.",
+  "limitations": "The completeness scope's size frontier only: the committed-size floor, the two log-size caps it forces under the 2^30 cap, and sharpness at both endpoints by explicit one-jump valid executions. It does not change the completeness bound, does not exhibit accepting proofs for the endpoint executions, and does not address which interior (logSize, kappa) pairs are attained.",
+  "research_direction": "leanVM security statements: exact size frontier of CompletenessChoice.Valid under the committed-size cap.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3914",
+      "relationship": "Closed: Execution.committedSize exact floor 4*2^kappa + 2^logSize + 50755 and attainment frontier, as a size formula. This submission composes the floor with the completeness cap to force logSize <= 29 and memory log-size <= 27 for CompletenessChoice.Valid and attains both endpoints with one-jump valid executions in completeness scope."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2273",
+      "relationship": "Closed: completeness interface exact scope frontier. No committed-size floor, log-size caps, or endpoint executions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1410",
+      "relationship": "Closed: announced-layout stack window cuts announced sizes, logMemory at most 28 for a layout. Different consumer (verifier layout existence) and weaker than the completeness cap's memory bound 27 proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/4061",
+      "relationship": "Closed: buildLayout window exactness for bytecode and announced sizes. No completeness-choice scope or endpoint executions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/5704",
+      "relationship": "Open: logSize-0 sole-instruction zero-step valid execution, the opposite degenerate endpoint. No upper size frontier for completeness choices."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1271, research head 0f1ad4190ab7e78a7e7676e5f21b1c42a9bc4d88), open PR titles (478), bricks index and GitHub search for CompletenessChoice size frontier / committedSize cap logSize 29 / logMemorySize 27 / exact slug on 2026-12-26; slug paths on research branch return 404; pinned leanVM defines CompletenessChoice.Valid, ValidExecution and Execution.committedSize with no completeness size-frontier law.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM",
+        "title": "leanVM (pinned leanVM@1dc254984ed1)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines CompletenessChoice.Valid (Security/LeanVmCompleteness.lean), ValidExecution (Security/LeanVmSoundness.lean), Execution.committedSize (Spec/LeanVm.lean) and run/Registers/JUMP semantics (Spec/LeanIsa.lean) used in the root statement.",
+        "priority_evidence": "Pinned leanVM commit 1dc254984ed1 in the verified-ethereum bundle."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-completeness-choice-size-frontier-logsize29-memory27.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-completeness-choice-size-frontier-logsize29-memory27.json --lean. Selected theorem Contribution.result, imports [Security.LeanVmCompleteness]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the completeness-choice size frontier exact (committed-size floor, logSize <= 29 and memory log-size <= 27 under the 2^30 cap, both endpoints attained by one-jump valid executions at exact committed sizes 536921675 and 536921669) over pinned leanVM (model Muse Spark 1.3, harness Muse). Upstream leanVM declarations attributed to leanVM contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
